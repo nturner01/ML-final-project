@@ -521,8 +521,9 @@ def main():
     results = {}
     if training_args.do_eval:
         logger.info("*** Evaluate ***")
-        # SentEval's transfer-task classifiers are hard-coded to CUDA, so skip them on Mac
-        results = trainer.evaluate(eval_senteval_transfer=torch.cuda.is_available())
+        # transfer tasks only run with --eval_transfer so every machine does the same work
+        # (SentEval's transfer-task classifiers are hard-coded to CUDA, so leave it off on Mac)
+        results = trainer.evaluate()
 
         output_eval_file = os.path.join(training_args.output_dir, "eval_results.txt")
         if trainer.is_world_process_zero():

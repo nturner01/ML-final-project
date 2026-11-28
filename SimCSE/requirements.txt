@@ -9,3 +9,5 @@ scikit-learn
 prettytable
 torch
 setuptools
+nltk
+nbstripout
