@@ -121,6 +121,19 @@ class ModelArguments:
             "help": "Use MLP only during training"
         }
     )
+    # for hypothesis 3 to change the two kinds of dropout separately
+    attention_dropout: Optional[float] = field(
+        default=None,
+        metadata={
+            "help": "Dropout on the attention weights (attention_probs_dropout_prob). Uses the model's default (0.1) if not set."
+        }
+    )
+    hidden_dropout: Optional[float] = field(
+        default=None,
+        metadata={
+            "help": "Dropout on the hidden states (hidden_dropout_prob). Uses the model's default (0.1) if not set."
+        }
+    )
 
 
 @dataclass
@@ -285,6 +298,11 @@ def main():
     else:
         config = CONFIG_MAPPING[model_args.model_type]()
         logger.warning("You are instantiating a new config instance from scratch.")
+
+    if model_args.attention_dropout is not None:
+        config.attention_probs_dropout_prob = model_args.attention_dropout
+    if model_args.hidden_dropout is not None:
+        config.hidden_dropout_prob = model_args.hidden_dropout
 
     tokenizer_kwargs = {
         "cache_dir": model_args.cache_dir,
